@@ -1,0 +1,8 @@
+// Middleware pour gérer les routes non trouvées (404)
+const notFound = (req, res, next) => {
+  const error = new Error(`Route non trouvée - ${req.originalUrl}`);
+  error.statusCode = 404;
+  next(error);
+};
+
+module.exports = { notFound };

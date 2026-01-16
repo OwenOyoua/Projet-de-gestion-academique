@@ -1,0 +1,504 @@
+# Backend
+cd backend && npm install
+
+# Frontend Angular  
+cd front_angular && npm install
+
+# Flutter
+cd flutter_mobile && flutter pub get
+
+
+
+ Comptes de Démonstration
+Rôle	Email	Mot de passe
+Admin	admin@ecole.com	admin123
+Étudiant	etudiant@ecole.com	password123
+Enseignant	enseignant@ecole.com	password123
+
+
+
+2. Backend
+bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+
+
+3. Frontend Web
+bash
+cd front_angular
+npm install
+ng serve
+
+
+4. Application Mobile
+bash
+cd flutter_mobile
+flutter pub get
+flutter run
+
+
+___________________________________________
+
+prompt 
+
+le cahier de charge n'est pas respecté. 
+
+
+Parfait, j’ai bien compris 👍
+Voici une **présentation professionnelle et structurée** de ton projet, que tu peux utiliser comme **cahier de charges**, **pitch**, **README**, ou même comme **prompt pour générer des maquettes / du code**.
+
+---
+
+# 📱🎓 Projet : Plateforme Numérique de Gestion Académique (Mobile & Web)
+
+## 1. Présentation générale
+
+Le projet consiste à développer une **plateforme académique moderne, sécurisée et multi-plateforme**, destinée à la gestion complète du parcours scolaire des étudiants.
+Elle comprend :
+
+* 📱 **Une application mobile Flutter** (principale pour les étudiants)
+* 🌐 **Une application web Angular** (administration + enseignants + étudiants)
+* ⚙️ **Un backend unique** en **Node.js, Express et MySQL**, partagé par le mobile et le web
+
+L’objectif est d’offrir une expérience **ergonomique, professionnelle et fluide**, avec un **design moderne**, des **animations riches**, et une **architecture robuste et évolutive**.
+
+---
+
+## 2. Rôles et utilisateurs
+
+### 🎓 Étudiant
+
+* S’authentifie pour accéder à son espace personnel
+* Consulte :
+
+  * Ses classes actuelles et passées
+  * Les matières par classe et par semestre
+  * Les devoirs (plusieurs devoirs par matière)
+  * Les notes par devoir
+  * La moyenne par matière (pondérée par coefficient)
+  * La moyenne générale
+* Visualise ses résultats :
+
+  * Par **trimestre** (3 trimestres par année académique)
+  * Par **année académique**
+* Peut consulter l’historique de ses résultats même après un changement de classe
+
+---
+
+### 👨‍🏫 Enseignant
+
+* Authentification obligatoire
+* Accès restreint (moins étendu que l’admin)
+* Peut :
+
+  * Consulter les classes dans lesquelles il enseigne
+  * Voir les matières qu’il dispense
+  * Créer et gérer les devoirs
+  * Attribuer des notes aux étudiants
+* Un enseignant :
+
+  * Peut enseigner dans plusieurs classes
+  * Peut avoir plusieurs spécialités, dont une principale
+
+---
+
+### 🛠️ Administrateur
+
+* Accès complet à l’application web Angular
+* Tableau de bord avec statistiques :
+
+  * Nombre d’étudiants inscrits
+  * Nombre de classes
+  * Nombre d’enseignants
+  * Nombre de matières
+  * Années académiques en cours et passées
+* Gestion CRUD complète :
+
+  * Étudiants
+  * Enseignants
+  * Classes
+  * Matières
+  * Devoirs
+  * Notes
+* Gestion des relations :
+
+  * Étudiants ↔ Classes
+  * Classes ↔ Enseignants
+  * Matières ↔ Coefficients
+* Gestion des rôles et des permissions
+
+---
+
+## 3. Organisation académique
+
+* Une **année académique** contient **3 trimestres**
+* Une **classe** :
+
+  * Contient plusieurs étudiants
+  * A plusieurs matières
+  * Est encadrée par plusieurs enseignants
+* Une **matière** :
+
+  * Possède un coefficient
+  * Contient plusieurs devoirs
+* Les **moyennes** sont calculées automatiquement :
+
+  * Moyenne par matière
+  * Moyenne trimestrielle
+  * Moyenne générale annuelle
+
+---
+
+## 4. Application mobile (Flutter)
+
+### 🎨 Design & UX
+
+* Design moderne, professionnel et épuré
+* Menu **hamburger (camembert)** à droite avec ouverture latérale
+* Animations fluides :
+
+  * Transitions entre écrans
+  * Chargements animés
+  * Feedback visuel (notes, moyennes, graphiques)
+* Responsive & optimisée pour Android / iOS
+
+### 🔐 Sécurité
+
+* Authentification obligatoire (JWT)
+* Gestion de session sécurisée
+* Accès basé sur le rôle (étudiant uniquement)
+
+---
+
+## 5. Application Web (Angular)
+
+### 🌍 Page vitrine
+
+* Page d’accueil publique (présentation de l’établissement)
+* Accès à la connexion
+
+### 🔑 Authentification intelligente
+
+* À la connexion, le système :
+
+  * Identifie automatiquement le rôle (admin, enseignant, étudiant)
+  * Redirige vers l’interface correspondante
+
+### 👥 Interfaces
+
+* Interface Admin complète
+* Interface Enseignant dédiée
+* Interface Étudiant (fonctionnalités équivalentes à l’application mobile)
+
+---
+
+## 6. Backend (Node.js / Express / MySQL)
+
+### 🧠 Architecture
+
+* API REST centralisée
+* Backend unique pour mobile et web
+* Séparation claire :
+
+  * Routes
+  * Controllers
+  * Services
+  * Middlewares
+* Gestion des erreurs et logs
+
+### 🔒 Sécurité
+
+* Authentification JWT
+* Hashage des mots de passe (bcrypt)
+* Middlewares de protection des routes
+* Contrôle d’accès par rôle (RBAC)
+* Validation des données (inputs)
+* Protection contre :
+
+  * SQL Injection
+  * XSS
+  * Accès non autorisé
+
+---
+
+## 7. Technologies utilisées
+
+### Frontend Mobile
+
+* Flutter
+* Dart
+* Animations natives & custom
+* State management (Provider / Riverpod / Bloc)
+
+### Frontend Web
+
+* Angular
+* Angular Material / Tailwind
+* Guards & Interceptors
+* Gestion des rôles
+
+### Backend
+
+* Node.js
+* Express.js
+* MySQL
+* JWT
+* bcrypt
+* ORM / Query Builder (Sequelize / Knex – optionnel)
+
+---
+
+## 8. Vision et évolutivité
+
+Le projet est conçu pour être :
+
+* 🚀 Évolutif (ajout de nouveaux rôles, modules)
+* 🔐 Sécurisé
+* 📊 Orienté données & statistiques
+* 🎯 Adapté à un contexte académique réel
+
+Fonctionnalités futures possibles :
+
+* Notifications (notes publiées, devoirs)
+* Téléchargement de bulletins
+* Graphiques de performance
+* Paiements / inscriptions
+* Multilingue
+
+Parfait 👌
+Voici un **prompt ultra-professionnel**, prêt à être utilisé dans **Figma AI, Uizard, Galileo AI, Midjourney (UI mode), ou tout générateur de maquettes UI**, pour **le mobile (Flutter)** et **le web (Angular)**.
+
+Tu peux le copier-coller tel quel.
+
+---
+
+## 🎨 PROMPT – MAQUETTES UI (APPLICATION ACADÉMIQUE MODERNE)
+
+### 🔹 CONTEXTE GÉNÉRAL
+
+> Créer une **interface utilisateur moderne, professionnelle et ergonomique** pour une **plateforme académique numérique** destinée aux **étudiants, enseignants et administrateurs**.
+> Le système comprend **une application mobile (Flutter)** et **une application web (Angular)**, connectées à un même backend sécurisé.
+
+---
+
+## 📱 PARTIE 1 : APPLICATION MOBILE (ÉTUDIANT – FLUTTER)
+
+### 🎯 Objectif
+
+Créer une application mobile élégante et fluide permettant à un **étudiant** de consulter son **parcours académique**, ses **notes**, ses **moyennes**, et ses **résultats par trimestre et par année**.
+
+---
+
+### 📲 ÉCRANS À CONCEVOIR
+
+#### 1️⃣ Écran de connexion
+
+* Design moderne et minimaliste
+* Champs : email / matricule, mot de passe
+* Bouton de connexion bien visible
+* Animation de chargement élégante
+* Messages d’erreur clairs
+* Illustration éducative subtile
+* Couleurs institutionnelles modernes
+
+---
+
+#### 2️⃣ Dashboard Étudiant
+
+* Vue d’ensemble claire :
+
+  * Classe actuelle
+  * Année académique
+  * Moyenne générale
+* Cartes (cards) avec ombres douces
+* Graphiques animés :
+
+  * Moyennes par matière
+  * Progression trimestrielle
+* Accès rapide :
+
+  * Notes
+  * Matières
+  * Historique
+
+---
+
+#### 3️⃣ Menu principal
+
+* **Menu camembert / hamburger à droite**
+* Ouverture en **menu latéral animé**
+* Icônes modernes
+* Sections :
+
+  * Dashboard
+  * Mes matières
+  * Mes notes
+  * Historique académique
+  * Profil
+  * Déconnexion
+
+---
+
+#### 4️⃣ Écran Matières
+
+* Liste des matières par semestre
+* Affichage :
+
+  * Nom de la matière
+  * Coefficient
+  * Enseignant
+  * Moyenne de la matière
+* Animation au scroll
+* Couleurs différenciées par matière
+
+---
+
+#### 5️⃣ Détails d’une matière
+
+* Liste des devoirs :
+
+  * Nom du devoir
+  * Date
+  * Note obtenue
+* Moyenne calculée automatiquement
+* Badge de performance (Excellent, Bien, À améliorer)
+* Transitions fluides
+
+---
+
+#### 6️⃣ Résultats & Historique
+
+* Sélecteur :
+
+  * Trimestre (1, 2, 3)
+  * Année académique
+* Cartes de résultats passés
+* Graphiques comparatifs
+* Timeline académique animée
+
+---
+
+### 🎨 STYLE VISUEL (MOBILE)
+
+* Design **Material / Cupertino hybride**
+* Couleurs :
+
+  * Bleu académique
+  * Blanc
+  * Gris clair
+  * Accent vert ou violet
+* Typographie moderne (Inter, Poppins)
+* Animations fluides (Hero, Fade, Slide)
+* Dark mode compatible
+
+---
+
+## 🌐 PARTIE 2 : APPLICATION WEB (ANGULAR)
+
+---
+
+### 🏠 Page d’accueil (Vitrine)
+
+* Présentation de l’établissement
+* Sections :
+
+  * À propos
+  * Fonctionnalités
+  * Statistiques clés
+* Bouton “Se connecter”
+* Design institutionnel moderne
+
+---
+
+### 🔐 Connexion intelligente
+
+* Formulaire de login unique
+* Le système reconnaît automatiquement le rôle :
+
+  * Administrateur
+  * Enseignant
+  * Étudiant
+* Redirection vers le bon dashboard
+
+---
+
+### 🛠️ Dashboard Administrateur
+
+* Interface professionnelle et claire
+* Cartes statistiques :
+
+  * Nombre d’étudiants
+  * Nombre de classes
+  * Nombre d’enseignants
+  * Nombre de matières
+* Graphiques dynamiques
+* Menu latéral fixe
+
+---
+
+### 🧑‍🏫 Dashboard Enseignant
+
+* Liste des classes enseignées
+* Matières assignées
+* Gestion des devoirs
+* Attribution des notes
+* Interface simplifiée mais élégante
+
+---
+
+### 🎓 Dashboard Étudiant (Web)
+
+* Fonctionnalités équivalentes au mobile
+* Responsive design
+* Tableaux et graphiques interactifs
+
+---
+
+### 🎨 STYLE VISUEL (WEB)
+
+* Design professionnel type **SaaS éducatif**
+* Angular Material / Tailwind UI
+* Tables élégantes
+* Animations subtiles
+* Icônes cohérentes
+* Responsive (desktop, tablette, mobile)
+
+---
+
+## 🧠 INSTRUCTIONS POUR L’IA DE DESIGN
+
+> * Prioriser l’ergonomie et la clarté
+> * Respecter une hiérarchie visuelle forte
+> * Utiliser des composants réutilisables
+> * Ajouter des animations UX modernes
+> * Donner un rendu **prêt pour le développement Flutter & Angular**
+> * Style sérieux, académique, moderne, non enfantin
+
+---
+
+## ✨ MOTS-CLÉS À AJOUTER (si nécessaire)
+
+``
+Modern UI
+Educational App
+Student Dashboard
+Academic Management System
+Flutter Mobile UI
+Angular Admin Dashboard
+Clean Design
+Professional SaaS
+UX Animations
+Material Design
+``
+
+---
+
+dans le projet : 
+
+mobile : gestion_school_mobile
+web : angular_front
+backend : backend
+
+la version mobile est reservée aux etudiants uniquement. modifies le car ce n'est pas respecté. la vesion web doit être très dynamique et respectée

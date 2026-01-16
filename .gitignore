@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+.pub/
+.pub-cache/
+pubspec.lock
+package-lock.json
+yarn.lock
+
+# Build directories
+build/
+dist/
+*.apk
+*.ipa
+*.app
+
+# Flutter specific
+flutter_plugins
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+
+# Angular specific
+angular_front/dist/
+angular_front/.angular/
+angular_front/.browserslistrc
+
+# Backend specific
+backend/node_modules/
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+*.iml
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Testing
+coverage/
+.nyc_output/
+
+# Local files
+*.lock
+local.properties
+
+# Temporary files
+*.tmp
+*.temp
+.gradle/
+.kotlin/
+
+# Mobile app specific
+gestion_school_mobile/.packages
+gestion_school_mobile/.dart_tool/
+gestion_school_mobile/build/
+gestion_school_mobile/.flutter-plugins
+gestion_school_mobile/.flutter-plugins-dependencies
